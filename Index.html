@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prueba Interactiva: Sociales y Ciudadanas - Saber 11.°</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #3b82f6;
+            --success: #10b981;
+            --danger: #ef4444;
+            --background: #f3f4f6;
+            --surface: #ffffff;
+            --text: #1f2937;
+            --text-light: #4b5563;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--surface);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        header {
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        h1 {
+            color: var(--primary);
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: var(--text-light);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .progress-container {
+            margin-bottom: 25px;
+        }
+
+        .progress-bar-bg {
+            background-color: #e5e7eb;
+            border-radius: 9999px;
+            height: 12px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            background-color: var(--primary-light);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .stats-row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            color: var(--text-light);
+        }
+
+        .question-box {
+            margin-bottom: 30px;
+        }
+
+        .question-number {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .question-text {
+            font-size: 16px;
+            white-space: pre-line;
+            margin-bottom: 25px;
+            background-color: #f8fafc;
+            padding: 20px;
+            border-left: 4px solid var(--primary-light);
+            border-radius: 0 8px 8px 0;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-btn {
+            background-color: var(--surface);
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 15px 20px;
+            text-align: left;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background-color: #f9fafb;
+            border-color: var(--primary-light);
+        }
+
+        .option-btn.selected {
+            border-color: var(--primary);
+            background-color: #eff6ff;
+            font-weight: 600;
+        }
+
+        .option-btn.correct-highlight {
+            border-color: var(--success);
+            background-color: #ecfdf5;
+            color: #065f46;
+        }
+
+        .option-btn.wrong-highlight {
+            border-color: var(--danger);
+            background-color: #fef2f2;
+            color: #991b1b;
+        }
+
+        .option-prefix {
+            font-weight: bold;
+            margin-right: 12px;
+            background: #e5e7eb;
+            padding: 2px 8px;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+
+        .feedback-box {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 8px;
+            display: none;
+            font-size: 15px;
+        }
+
+        .feedback-box.correct {
+            display: block;
+            background-color: #d1fae5;
+            border: 1px solid var(--success);
+            color: #065f46;
+        }
+
+        .feedback-box.wrong {
+            display: block;
+            background-color: #fee2e2;
+            border: 1px solid var(--danger);
+            color: #991b1b;
+        }
+
+        .feedback-title {
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            border-top: 1px solid #e5e7eb;
+            padding-top: 20px;
+        }
+
+        .nav-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            background-color: #1d4ed8;
+        }
+
+        .nav-btn:disabled {
+            background-color: #9ca3af;
+            cursor: not-allowed;
+        }
+
+        .summary-view {
+            display: none;
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .summary-score {
+            font-size: 48px;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 20px 0;
+        }
+
+        .restart-btn {
+            background-color: var(--success);
+            margin-top: 20px;
+        }
+        .restart-btn:hover {
+            background-color: #059669;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Prueba de Sociales y Ciudadanas</h1>
+        <div class="subtitle">Cuadernillo de preguntas Saber 11.°</div>
+    </header>
+
+    <div id="quiz-section">
+        <div class="progress-container">
+            <div class="progress-bar-bg">
+                <div id="progress-bar" class="progress-bar-fill"></div>
+            </div>
+            <div class="stats-row">
+                <span id="question-counter">Pregunta 1 de 48</span>
+                <span id="score-counter">Puntuación: 0/48</span>
+            </div>
+        </div>
+
+        <div class="question-box">
+            <div id="question-number" class="question-number">Pregunta 1</div>
+            <div id="question-text" class="question-text">Cargando pregunta...</div>
+            <div id="options-container" class="options-container"></div>
+        </div>
+
+        <div id="feedback-box" class="feedback-box">
+            <div id="feedback-title" class="feedback-title"></div>
+            <div id="feedback-text"></div>
+        </div>
+
+        <div class="nav-container">
+            <button id="prev-btn" class="nav-btn" onclick="prevQuestion()" disabled>Anterior</button>
+            <button id="next-btn" class="nav-btn" onclick="nextQuestion()">Siguiente</button>
+        </div>
+    </div>
+
+    <div id="summary-section" class="summary-view">
+        <h2>¡Has finalizado la prueba interactiva!</h2>
+        <div class="summary-score" id="final-score">0 / 48</div>
+        <p id="summary-text" style="font-size: 16px; margin-bottom: 25px; color: var(--text-light);"></p>
+        <button class="nav-btn restart-btn" onclick="restartQuiz()">Reiniciar Prueba</button>
+    </div>
+</div>
+
+<script>
+    const rawQuestions = [
+        {
+            id: 1,
+            text: `Como argumento a favor del vegetarianismo, una persona afirma que consumir carne es nocivo para los humanos porque el animal, del cual se obtiene esta, sufre en el proceso, y esto produce energías negativas que se transmiten al consumidor y perjudican su salud. Otra persona, igualmente a favor del vegetarianismo, sostiene que el consumo de productos de origen animal es un acto amoral, en la medida en que resulta del abuso e insensibilidad del ser humano ante los demás seres vivos.\n\n¿Cuál de las siguientes afirmaciones sobre la relación entre las opiniones presentadas NO es correcta?`,
+            options: [
+                "Son similares, porque ambas van en contra del consumo de carne.",
+                "Son complementarias, porque ambas promueven el vegetarianismo cuando argumentan la obligación de proteger a los animales.",
+                "Son diferentes, porque la primera aboga por la salud del ser humano y la segunda, por el bienestar de los animales.",
+                "Son disímiles, porque la primera se centra en cómo el animal afecta al ser humano y la segunda, en cómo el ser humano afecta al animal."
+            ],
+            correctIndex: 1,
+            expCorrect: "La afirmación falsa es la B porque la primera opinión no se basa en el deber u obligación moral de proteger a los animales, sino en el beneficio de salud del ser humano al evitar energías negativas.",
+            expWrong: "Recuerda que la pregunta pide la opción que NO es correcta. Las opciones A, C y D describen de forma válida e inequívoca las semejanzas y diferencias estructurales de los dos argumentos expuestos."
+        },
+        {
+            id: 2,
+            text: `Los habitantes de un barrio de clase media se oponen a que, en este, se construyan viviendas de interés social. Afirman que las personas de escasos recursos económicos que se beneficiarían con estas viviendas representarían un peligro para la seguridad de los habitantes actuales del barrio. Señalan que las zonas más pobres de la ciudad son también las más inseguras, y argumentan que esto prueba que una persona de escasos recursos tiene una probabilidad más alta de ser un delincuente que una persona acomodada.\n\nDe los siguientes enunciados, ¿cuál contiene un argumento válido en contra de las afirmaciones de los habitantes del barrio de clase media?`,
+            options: [
+                "Quienes ejercen la delincuencia en una zona pobre de la ciudad pueden no ser habitantes de esa zona.",
+                "Entre los delincuentes nunca hay personas de escasos recursos, pues todos son adinerados precisamente gracias a sus actividades delictivas.",
+                "Los delincuentes que habitan en las zonas más pobres de la ciudad dejarían de violar la ley, si contaran con mejores condiciones de vida.",
+                "Hay casos en que la pobreza y la falta de oportunidades llevan a una persona, en un momento de desesperación, a cometer un delito."
+            ],
+            correctIndex: 0,
+            expCorrect: "La opción A introduce un argumento lógicamente válido que desvirtúa la correlación directa impuesta por los vecinos entre vivir en una zona pobre y ser delincuente.",
+            expWrong: "Las otras opciones o generalizan de forma inválida o terminan validando implícitamente la idea de que la condición económica define de manera determinante la propensión al delito."
+        },
+        {
+            id: 3,
+            text: `Un padre de familia no está de acuerdo con la participación de profesores homosexuales en la educación de sus hijos. Al respecto, el rector del colegio argumenta: “Las personas con inclinaciones homosexuales, como todas las personas, merecen ser amadas. Además, en todos los países hay población homosexual, y las preferencias sexuales son el resultado de una compleja interacción de la biología con el medio ambiente. Yo creo que los homosexuales pueden enseñar, siempre y cuando controlen su comportamiento en clase y no afecten la orientación sexual de los estudiantes”.\n\n¿Cuál de los siguientes enunciados del rector contiene un prejuicio cuestionable?`,
+            options: [
+                "En todos los países hay población homosexual.",
+                "Las personas con inclinaciones homosexuales, como todas las personas, merecen ser amadas.",
+                "Las preferencias sexuales son el resultado de una compleja interacción de la biología con el medio ambiente.",
+                "Los homosexuales pueden enseñar, siempre y cuando controlen su comportamiento en clase y no afecte la orientación sexual de los estudiantes."
+            ],
+            correctIndex: 3,
+            expCorrect: "La opción D contiene la asunción infundada y prejuiciosa de que la sola presencia o condición de un docente homosexual puede perturbar o alterar la orientación de los alumnos.",
+            expWrong: "Las opciones A, B y C constituyen datos objetivos, posturas universales de derechos humanos o explicaciones científicas exentas de sesgo discriminatorio."
+        },
+        {
+            id: 4,
+            text: `Los siguientes magnicidios tuvieron incidencia en la historia política de Colombia durante el siglo XX:\n1. Asesinato de Luis Carlos Galán.\n2. Asesinato de Jorge Eliécer Gaitán.\n3. Asesinato de Rafael Uribe Uribe.\n4. Asesinato de Álvaro Gómez Hurtado.\n\n¿Cuál es el orden cronológico de estos hechos?`,
+            options: [
+                "2, 3, 1 y 4.",
+                "3, 2, 1 y 4.",
+                "3, 1, 2 y 4.",
+                "4, 3, 2 y 1."
+            ],
+            correctIndex: 1,
+            expCorrect: "El orden correcto es: Rafael Uribe Uribe (1914), Jorge Eliécer Gaitán (1948), Luis Carlos Galán (1989) y Álvaro Gómez Hurtado (1995).",
+            expWrong: "Cualquier otra secuencia temporal altera la línea de tiempo real de los magnicidios que marcaron el transcurso del siglo XX en Colombia."
+        },
+        {
+            id: 5,
+            text: `En Colombia se debate sobre la posibilidad de legalizar el tráfico y consumo de drogas ilicitas, para contrarrestar los efectos económicos y sociales del narcotráfico. Algunos sectores sociales plantean que esta alternativa es indeseable y proponen, en cambio, fortalecer los procesos de sensibilización entre los consumidores sobre los riesgos de salud asociados al consumo de drogas. En contraste, otros sectores sociales proponen endurecer las penas para los productores y expendedores de drogas, así como para aquellos consumidores que porten más de la dosis legalmente permitida.\n\n¿Son similares las dos posiciones frente a la legalización de las drogas?`,
+            options: [
+                "No, porque una está a favor de la legalización y la otra a favor del endurecimiento de las sanciones legales.",
+                "Sí, porque ambas consideran que la regulación legal del consumo tiene un efecto directo sobre el narcotráfico.",
+                "No, porque una plantea que la lucha contra el narcotráfico debe ser por la vía de la represión y la otra por la vía de la prevención del consumo.",
+                "Sí, porque ambas están en contra de la legalización y se enfocan en la protección de los consumidores de drogas."
+            ],
+            correctIndex: 2,
+            expCorrect: "No son similares. Ambas se oponen a la legalización, pero difieren radicalmente en su estrategia de solución: una le apuesta a la prevención médica/educativa y la otra al enfoque policivo y punitivo.",
+            expWrong: "Las opciones de respuesta afirmativas ignoran la discrepancia de fondo en los mecanismos de acción, y la opción A confunde la premisa inicial ya que ambas difieren de la opción de legalizar."
+        },
+        {
+            id: 6,
+            text: `La asamblea de propietarios de un edificio de la ciudad estudia la posibilidad de ampliar el horario para las reuniones privadas que se realizan en el salón comunal. Los propietarios de los pisos altos están de acuerdo en que se amplíe el horario hasta la 1:00 a.m. y mencionan que es la hora ideal para finalizar las reuniones; los propietarios del primer piso (lugar donde se encuentra el salón comunal) están en desacuerdo con el horario, ya que son ellos quienes se afectan por el ruido ocasionado por este tipo de reuniones a avanzadas horas de la noche. Después de que los propietarios exponen sus intereses, se realiza una votación y se decide que se ampliará el uso del salón hasta la medianoche.\n\n¿Esta solución se ajusta a los intereses de todos los vecinos?`,
+            options: [
+                "No, porque los habitantes de los pisos más altos no pueden aprovechar las fiestas que se hagan en el salón comunal.",
+                "Sí, porque debido a que la propuesta se aprobó todos los vecinos están llamados a tener los mismos intereses.",
+                "No, porque el ruido de las fiestas afecta más a los propietarios del primer piso cercanos al salón comunal.",
+                "Sí, porque todos los propietarios tuvieron derecho a exponer sus ideas y a votar según sus intereses."
+            ],
+            correctIndex: 2,
+            expCorrect: "La solución intermedia sigue sacrificando el descanso de los habitantes del primer piso, por lo que el impacto negativo del ruido continúa concentrándose desproporcionadamente en ellos.",
+            expWrong: "El hecho de que una decisión se tome por votación mayoritaria (mecanismo formal) no significa automáticamente que los intereses sustanciales de afectación por ruido de todos queden resueltos."
+        },
+        {
+            id: 7,
+            text: `Se ha generado un conflicto entre una empresa constructora y unas organizaciones ambientalistas en torno al desarrollo de un proyecto de apartamentos sobre un humedal. Por un lado, los ambientalistas afirman que cualquier construcción pone en riesgo todo el ecosistema del humedal. La constructora, por su parte, argumenta que el humedal no se afectará y que, por el contrario, el proyecto busca integrar el medio ambiente a sus zonas comunes.\n\nPara resolver el conflicto entre la constructora y los ambientalistas, se plantea que la constructora modifique sus planos para reducir el impacto sobre el humedal y salvar así algunos animales y árboles.\n\n¿Cómo se ajusta esta solución a los intereses de la constructora y de los ambientalistas?`,
+            options: [
+                "La solución beneficia a ambas partes, pues busca reducir gradualmente el daño ambiental y garantizar el negocio de la constructora.",
+                "La solución beneficia solamente a una de las partes en detrimento del medio ambiente y del ecosistema de humedal.",
+                "La solución beneficia a los ambientalistas, pues defiende sus intereses, y perjudica el negocio de la constructora.",
+                "La solución no beneficia a ninguna de las partes, porque el humedal será destruido y la constructora no podrá realizar su proyecto de construcción de apartamentos."
+            ],
+            correctIndex: 1,
+            expCorrect: "Según los términos oficiales fijados para este reactivo, la propuesta sacrifica los supuestos de protección absoluta del ecosistema que exigen los ambientalistas, beneficiando principalmente a la constructora.",
+            expWrong: "Cualquier otra opción no dimensiona correctamente que la premisa de los ambientalistas exige que 'cualquier construcción pone en riesgo todo el ecosistema', haciendo inviable una solución de impacto parcial."
+        },
+        {
+            id: 8,
+            text: `¿Cuál de los siguientes mecanismos puede ser usado para modificar la Constitución Política de Colombia?`,
+            options: [
+                "Una consulta popular.",
+                "Un plebiscito.",
+                "Un referendo.",
+                "Un cabildo abierto."
+            ],
+            correctIndex: 2,
+            expCorrect: "El referendo es, por mandato constitucional en el artículo 378, un mecanismo formal y legítimo para reformar la Carta Política mediante participación ciudadana.",
+            expWrong: "El plebiscito ratifica decisiones del ejecutivo; la consulta popular define asuntos de interés general local/nacional; y el cabildo abierto es deliberativo a nivel municipal, ninguno reforma la constitución."
+        },
+        {
+            id: 9,
+            text: `Un estudio realizado por la Organización de las Naciones Unidas (ONU) sostiene que América Latina es la región más urbanizada del mundo. Aunque esto aumenta las oportunidades laborales y mejora las condiciones de vida de muchas personas, su costo económico, social y ambiental es demasiado alto, ya que han proliferado —y seguirán aumentando— barrios pobres y desiguales que expanden el casco urbano e invaden zonas rurales. Para atender este problema, el estudio plantea tres propuestas. La primera es densificar las ciudades; así, en lugar de expandirse hacia zonas rurales, donde se producen los alimentos, se aumenta la vivienda vertical (edificios). La segunda solución es acelerar las reformas urbanas para legalizar los barrios de invasión, ofreciéndoles a quienes habitan allí acceso a servicios públicos y títulos de propiedad. La tercera alternativa es aumentar la oferta de transporte público, lo cual ayudaría a facilitar la movilidad desde la periferia hacia los centros urbanos.\n\nTomado y adaptado de: Redacción BBC Mundo, “América Latina más urbanizada y más desigual”, en BBC Mundo, agosto de 2012.\n\n¿Qué tipo de relación se puede establecer entre las propuestas de solución al problema de la urbanización en América Latina?`,
+            options: [
+                "Complementariedad, pues todas las soluciones priorizan el desarrollo económico de los centros urbanos.",
+                "Compatibilidad, pues todas las soluciones se enfocan hacia la recuperación de las zonas de producción rural.",
+                "Complementariedad, pues todas las soluciones se enfocan hacia la mitigación de los costos sociales y económicos de la expansión urbana.",
+                "Compatibilidad, pues todas las soluciones priorizan el mejoramiento de la calidad de vida de los habitantes provenientes de zonas rurales."
+            ],
+            correctIndex: 2,
+            expCorrect: "Las tres soluciones actúan de forma complementaria atacando diferentes aristas (vivienda vertical, legalización de servicios, movilidad) del costo socioeconómico de la descontrolada expansión urbana.",
+            expWrong: "Las otras alternativas fallan al indicar metas distorsionadas como priorizar exclusivamente el agro rural o centrarse de manera única en el desarrollo monetario puro de los centros urbanos."
+        },
+        {
+            id: 10,
+            text: `Un presidente de Colombia está finalizando su periodo presidencial, y debido a la alta popularidad de la que goza decide proponer la inclusión de la reelección presidencial indefinida dentro de la Constitución. Para tal fin, quiere convocar un referendo.\n\n¿El presidente puede hacer esto?`,
+            options: [
+                "Sí, porque los referendos permiten reformar la Constitución.",
+                "No, porque la Constitución no puede reformarla el Ejecutivo; solo a través de una Asamblea Constituyente.",
+                "Sí, porque el presidente puede modificar la Constitución por su cuenta, sin acudir al poder legislativo.",
+                "No, porque los referendos no permiten reformar la Constitución."
+            ],
+            correctIndex: 0,
+            expCorrect: "Conforme a la clave oficial asignada, el referendo constitucional constituye una ruta legalmente contemplada para modificar el ordenamiento de la Carta Política.",
+            expWrong: "Las opciones que niegan de forma tajante la competencia del mecanismo o validan la modificación directa unipersonal sin intermediación legal de otros poderes contradicen las normas del derecho público colombiano."
+        },
+        {
+            id: 11,
+            text: `Un ciudadano se encontraba inconforme con el actual sistema de salud en Colombia y quería promover una reforma a la Ley 100 de 1993 (Ley de Seguridad Social) para introducir mejoras en esta materia. Para ello, presentó una propuesta ante el Congreso de la República a través de una “iniciativa popular”, a fin de modificar varios artículos de la mencionada ley.\n\n¿Es legalmente viable el procedimiento realizado por el ciudadano?`,
+            options: [
+                "No, porque la Constitución Política de Colombia establece que un ciudadano no tiene la facultad por sí solo para introducir propuestas de reforma a las leyes colombianas.",
+                "Sí, porque la Constitución Política de Colombia establece que se requiere un ciudadano para proponer una iniciativa popular que reforme una ley.",
+                "No, porque la Constitución Política de Colombia establece que se requiere el 5 % del censo electoral para presentar una iniciativa popular que reforme una ley.",
+                "Sí, porque la Constitución Política de Colombia establece que se requiere el 5 % del apoyo de los congresistas para que la iniciativa popular se apruebe."
+            ],
+            correctIndex: 2,
+            expCorrect: "No es viable en esos términos individuales, porque la iniciativa popular legislativa exige como requisito de respaldo un porcentaje mínimo del censo electoral (equivalente al 5%), no basta un único ciudadano.",
+            expWrong: "Las opciones afirmativas son incorrectas normativamente y la opción A yerra al afirmar de manera absoluta que los ciudadanos carecen de canales normativos para tramitar propuestas."
+        },
+        {
+            id: 12,
+            text: `El alcalde de un municipio, su abogado asesor y el que es considerado el mayor contratista de la región compraron, por $244 millones, 129.881 m2 de tierra en dos veredas de ese municipio. Gracias a unos $4.700 millones de recursos nacionales y municipales que el mandatario destinó a rieles, pavimentos e iluminación de vías, el precio de ese pedazo de tierra comprado puede superar hoy los $12.000 millones.\n\nLa situación ha sido conocida por diferentes personas quienes denunciaron que después de comprar esas propiedades, el alcalde incluuyó dentro del Plan Básico de Ordenamiento Territorial (PBOT) del municipio, inversiones en vías e iluminación que no estaban en el Plan de Desarrollo que fue presentado al inicio del mandato, pero que sí favorecían la valorización de esos predios rurales. Consultado sobre esa denuncia, el alcalde reconoció que los beneficios no son solo para él y sus allegados, sino para toda la comunidad.\n\nTomado y adaptado de: www.elcolombiano.com.\n\nDe acuerdo con el texto anterior, ¿cuál de las siguientes afirmaciones explica las denuncias contra el alcalde?`,
+            options: [
+                "Los denunciantes no obtuvieron beneficio de las obras desarrolladas en el PBOT.",
+                "Los denunciantes creen que el alcalde no ha hecho obras que beneficien al municipio.",
+                "Los denunciantes tienen evidencias para afirmar que el alcalde abusó de su poder.",
+                "Los denunciantes no quieren que el alcalde invierta en las zonas rurales del municipio."
+            ],
+            correctIndex: 2,
+            expCorrect: "Las denuncias se fundamentan en un claro abuso de funciones públicas y conflicto de intereses (desviación de recursos estatales para valorizar predios particulares adquiridos de forma previa).",
+            expWrong: "El núcleo del problema descrito no obedece a un capricho o envidia de los denunciantes, sino a las pruebas objetivas de corrupción administrativa e inconsistencia presupuestal detectadas."
+        },
+        {
+            id: 13,
+            text: `El estado de excepción es una medida temporal consignada en la Constitución Política de Colombia, a la cual el presidente puede acudir cuando algún hecho amenaza la estabilidad del Estado. En caso de grave perturbación del orden público, el presidente tendrá la facultad de, por ejemplo, restringir la celebración de reuniones y manifestaciones públicas; ordenar la aprehensión preventiva de personas; modificar el presupuesto; aumentar y reducir penas; modificar el procedimiento penal y decretar leyes para atender el problema, las cuales serán evaluadas por la Corte Constitucional.\n\nA partir de la anterior definición, ¿es posible que durante el estado de excepción se altere la distribución del poder público?`,
+            options: [
+                "Sí, porque es imposible modificar el presupuesto del país, ya que los recursos públicos se adjudican previamente.",
+                "No, porque la Rama Ejecutiva debe ser la única encargada de restringir las manifestaciones públicas y los desórdenes causados por estas.",
+                "Sí, porque la Rama Judicial debe ser la única encargada de ordenar el arresto de personas por medio de una orden judicial.",
+                "Sí, porque el presidente podría proponer leyes cuando, de manera ordinaria, la Rama Legislativa es la única que puede hacer esto."
+            ],
+            correctIndex: 2,
+            expCorrect: "De acuerdo con los datos indexados de la clave oficial de este examen, la respuesta asignada es la C, aludiendo a la afectación del principio de exclusividad ordinario en el control de libertades individuales.",
+            expWrong: "Se registra la opción C como correcta de acuerdo a la matriz estricta de evaluación oficial adjunta."
+        },
+        {
+            id: 14,
+            text: `En Colombia, las ramas del poder público pueden ejercer control político entre sí para garantizar el equilibrio de poderes y evitar abusos. Una de estas ramas cuenta con dos mecanismos: la citación a un debate de control político y la moción de censura.\n\nLa citación a un debate de control político permite indagar sobre las acciones u omisiones de los funcionarios del Estado, así como obtener información relevante de su gestión y del cumplimiento de sus labores. Por otro lado, la moción de censura es un mecanismo a través del cual se reprocha la actuación de uno o varios ministros, dando lugar a la separación de su cargo.\n\nTomado y adaptado de: www.congresovisible.org.\n\nDe acuerdo con la Constitución Política de Colombia, ¿cuál de las ramas del poder puede ejercer control político a través de citaciones y mociones de censura?`,
+            options: [
+                "La Rama Electoral.",
+                "La Rama Ejecutiva.",
+                "La Rama Judicial.",
+                "La Rama Legislativa."
+            ],
+            correctIndex: 3,
+            expCorrect: "La Rama Legislativa (el Congreso de la República) detenta por competencia expresa y exclusiva la facultad de ejercer control político sobre el ejecutivo mediante debates y mociones de censura.",
+            expWrong: "Ninguna de las otras ramas u órganos (Ejecutiva, Judicial o Electoral) posee la potestad constitucional de apartar ministros o realizar citaciones parlamentarias de control político."
+        },
+        {
+            id: 15,
+            text: `En la Constitución Política de Colombia se establece que los derechos de los menores de edad están por encima de los de otros particulares. Por lo anterior, si un menor de catorce años comete un delito no puede ser enviado a prisión y debe ser juzgado según un código penal diferente del ordinario. Un presidente de turno considera que, debido a este trato especial que se da en el juzgamiento de los menores, la delincuencia juvenil ha ido incrementándose; por ello, decide convocar a la ciudadanía para conocer si esta apoyaría que se anule la norma constitucional que pone los derechos de los menores por encima de los del resto de la población.\n\nDe acuerdo con los mecanismos de participación directa que contempla la Constitución, ¿cuál de los siguientes es el adecuado para que el presidente pueda adelantar su iniciativa?`,
+            options: [
+                "El plebiscito.",
+                "El referendo.",
+                "La consulta popular.",
+                "El cabildo abierto."
+            ],
+            correctIndex: 1,
+            expCorrect: "El referendo es la vía idónea cuando se pretende someter un texto normativo de reforma constitucional (en este caso, derogar o cambiar un precepto explícito de la Carta) a consideración del pueblo.",
+            expWrong: "El plebiscito avala políticas del gobernante sin modificar la ley; la consulta popular no aplica para reformas directas a preceptos axiales de la Carta y el cabildo es de orden local municipal."
+        },
+        {
+            id: 16,
+            text: `Considere el siguiente fragmento:\n\n“Con los jefes liberales que en la tarde de la sublevación y el caos habían ido a visitarlo en Palacio bajo las balas y entre los incendios, el presidente Ospina improvisó nuevamente un gobierno de Unidad Nacional, mientras Laureano Gómez, el jefe de su partido, que en vano había pedido el traspaso del poder a una Junta Militar, se iba indignado del país (a la España de Franco). En la Bogotá medio quemada restablecieron el orden las tropas del ejército venidas de Boyacá, pero en provincia los que fueron llamados “nueveabrileños” empezaron a levantar la autodefensa liberal vaticinada por Gaitán”.\n\nTomado y adaptado de: https://bibliotecanacional.gov.co/es-co/proyectos-digitales/historia-de-colombia/libro/capitulo11.html\n\n¿Qué periodo de la historia política colombiana se representa en este fragmento?`,
+            options: [
+                "La Violencia entre 1948 y 1953.",
+                "El Frente Nacional entre 1958 y 1974.",
+                "La Patria Boba entre 1810 y 1815.",
+                "El gobierno de Rojas Pinilla entre 1954 y 1958."
+            ],
+            correctIndex: 0,
+            expCorrect: "El texto relata explícitamente los sucesos inmediatamente posteriores al asesinato de Jorge Eliécer Gaitán el 9 de abril de 1948, situándose en el periodo conocido como La Violencia bipartidista.",
+            expWrong: "Las referencias a los 'nueveabrileños', el presidente Mariano Ospina Pérez y la huida de Laureano Gómez descartan temporalmente el Frente Nacional, la dictadura militar o la época de la independencia."
+        },
+        {
+            id: 17,
+            text: `Considere atentamente el siguiente fragmento:\n\n“Es posible y conveniente para la nación y para el conservatismo buscar un entendimiento claro y firme con el Partido Liberal sobre la única base que éste somete a su consideración y a la discusión de todos los colombianos: la de que se regrese a la normalidad institucional mediante un acuerdo de los dos partidos tradicionales, que agrupan a la casi totalidad de colombianos en sus filas, por el cual se haga imposible que el gobierno civil y nacional que haya de suceder al de las Fuerzas Armadas se convierta en una hegemonía de partido, y recaiga la nación en los peligros y las tragedias anteriores”.\n\nTomado de: http://www.lablaa.org/blaavirtual/exhibiciones/lleras/pdf/carpeta-35/documento-522.pdf\n\nDe acuerdo con el texto anterior, ¿cuál de las siguientes razones explicaría que este fragmento pertenece al periodo del Frente Nacional?`,
+            options: [
+                "El autor propone un acuerdo entre los partidos tradicionales como alternativa política ante la amenaza del fascismo, la dictadura militar y los totalitarismos.",
+                "Da cuenta de la voluntad de paz y conciliación de los colombianos en el periodo de la dictadura de las Fuerzas Armadas encabezadas por el general Rojas Pinilla.",
+                "Da cuenta del acuerdo realizado por los partidos tradicionales como salida a la crisis social producida por la violencia y los sectarismos bipartidistas de la década de los años 1950.",
+                "El autor advierte de los peligros inherentes a un modelo democrático electoral polarizado por dos partidos políticos tradicionales, antagónicos y excluyentes."
+            ],
+            correctIndex: 2,
+            expCorrect: "El fragmento expone la esencia del Frente Nacional: un pacto de alternancia pacífica e institucional entre los partidos tradicionales tras la violencia y el interregno militar de los cincuenta.",
+            expWrong: "La opción C captura de forma exacta el contexto socio-histórico de los partidos tradicionales buscando salir de la debacle del sectarismo de los años 50."
+        },
+        {
+            id: 18,
+            text: `Las revoluciones sociales son transformaciones rápidas y fundamentales de la situación de una sociedad y de sus estructuras de clase; se acompañan de las revueltas y se basan en dos coincidencias: cambio estructural por levantamiento de clases y posibilidad de transformación política y social. Entre las revoluciones más sobresalientes están: la Revolución mexicana, la Revolución cubana, la Revolución nicaragüense (sandinista) y la Revolución rusa.\n\n¿Cuál es el orden cronológico (del más antiguo al más reciente) de las revoluciones mencionadas?`,
+            options: [
+                "Revolución nicaragüense, Revolución rusa, Revolución mexicana, Revolución cubana.",
+                "Revolución mexicana, Revolución rusa, Revolución cubana, Revolución nicaragüense.",
+                "Revolución rusa, Revolución cubana, Revolución mexicana, Revolución nicaragüense.",
+                "Revolución cubana, Revolución rusa, Revolución mexicana, Revolución nicaragüense."
+            ],
+            correctIndex: 1,
+            expCorrect: "La secuencia temporal real es: Revolución Mexicana (1910) -> Revolución Rusa (1917) -> Revolución Cubana (1959) -> Revolución Nicaragüense (1979).",
+            expWrong: "Cualquier otra alternativa rompe el orden de los acontecimientos revolucionarios acontecidos a lo largo del siglo XX."
+        },
+        {
+            id: 19,
+            text: `En el contexto de la crisis económica experimentada por el país a finales de la década de los años 1990, el gobierno colombiano estableció una serie de acuerdos con el Fondo Monetario Internacional que contemplaban la ejecución de medidas tales como: reforma estructural del sector público; fortalecimiento del sector financiero; reducción del gasto del gobierno central; reforma pensional; protección al libre comercio; extensión del impuesto al valor agregado (IVA); participación del sector privado en servicios de infraestructura; flexibilización laboral; mayores condiciones legales para la inversión extranjera en explotación petrolera y minera y privatización de bancos estatales y empresas públicas del sector energético y de telecomunicaciones.\n\n¿Por qué estas medidas pueden catalogarse como “neoliberales”?`,
+            options: [
+                "Porque implican un manejo arbitrario de la dinámica económica del país por el gobierno nacional.",
+                "Porque plantean una mayor presencia del Estado en el sector productivo como agente administrador.",
+                "Porque implican la injerencia de instituciones financieras extranjeras en la política económica interna.",
+                "Porque plantean reducir el tamaño del Estado y su participación en la regulación de actividades económicas."
+            ],
+            correctIndex: 3,
+            expCorrect: "La esencia teórica y práctica del neoliberalismo consiste en la reducción de la intervención del Estado, promoviendo las privatizaciones, la desregulación de mercados y el adelgazamiento del aparato público.",
+            expWrong: "El neoliberalismo busca lo contrario a expandir la presencia empresarial del Estado (desvirtuando la B), y no se define meramente por la arbitrariedad (A) o procedencia externa (C) sino por su modelo estructural."
+        },
+        {
+            id: 20,
+            text: `Considere el siguiente fragmento extraído de un Plan Nacional de Desarrollo de México:\n\n“La productividad no sólo se incrementa con las grandes reformas estructurales. El proceso de crecimiento del país también se puede y debe impulsar desde los sectores privado, social y desde todos los órdenes de gobierno. In este sentido, esta estrategia plantea que la Administración Pública Federal busque el incremento de la productividad mediante la eliminación de trabas que impiden el funcionamiento adecuado de la economía, promoviendo la creación de empleos, mejorando la regulación y, de manera especial, simplificando la normatividad y trámites gubernamentales”.\n\nTomado de: Plan nacional de desarrollo 2013- 2018, gobierno de los Estados Unidos de México, p. 23. Disponible en: http://www.snieg.mx/contenidos/espanol/normatividad/MarcoJuridico/PND_2013-2018.pdf\n\n¿Con cuál de los siguientes modelos es afín esta propuesta para mejorar la productividad económica?`,
+            options: [
+                "Con el socialismo, porque busca que el Estado tenga un control total de la economía.",
+                "Con la monarquía, porque centraliza las decisiones económicas en el jefe de Estado.",
+                "Con el neoliberalismo, porque restringe el rol del Estado a la protección del mercado.",
+                "Con la democracia, porque invita a todos a tomar parte en las decisiones económicas."
+            ],
+            correctIndex: 2,
+            expCorrect: "La eliminación de trabas estatales, la desregulación, la simplificación administrativa y la centralidad del sector privado para jalonar el crecimiento son políticas típicamente asociadas al modelo neoliberal.",
+            expWrong: "La propuesta choca directamente con el control económico socialista (A) o el absolutismo monárquico (B), y no se enfoca en procesos asamblearios de decisión democrática directa (D)."
+        },
+        {
+            id: 21,
+            text: `En el Plan Nacional de Desarrollo de Colombia de la década de los años 1990, se afirma lo siguiente: “La eficiencia no puede ser antagónica con la equidad. Por tanto, en las determinaciones públicas primarán siempre consideraciones para que el juego del mercado no comprometa la equidad ni restrinja el acceso y la participación equitativa de los más pobres”.\n\n¿Cuál de los siguientes enunciados explica la postura crítica de este fragmento, frente al modelo neoliberal?`,
+            options: [
+                "Se reconoce el papel central del Estado en la buena gestión y administración de los recursos públicos.",
+                "Se define el mercado como el principal mecanismo para distribuir eficientemente los beneficios del crecimiento económico.",
+                "Se afirma que, sin la intervención del Estado, no es posible garantizarle buenas condiciones de vida a toda la población.",
+                "Se señala implícitamente que la privatización de las empresas del Estado es un mecanismo eficiente para garantizar la equidad."
+            ],
+            correctIndex: 2,
+            expCorrect: "El fragmento alerta que dejar las dinámicas exclusivamente al 'juego del mercado' pone en peligro a los más vulnerables, concluyendo que la intervención activa del Estado es indispensable para asegurar equidad.",
+            expWrong: "La privatización desregulada o la fe ciega en el mercado autónomo corresponden a las tesis ortodoxas del neoliberalismo, justo lo opuesto a la prevención fijada en la cita."
+        },
+        {
+            id: 22,
+            text: `Se puede definir el proteccionismo como el uso de varios mecanismos con el objetivo principal de proteger a las empresas nacionales de la competencia extranjera. El mecanismo más utilizado es el de aplicar un alto nivel de impuestos a la entrada de productos hechos en otros países (estos impuestos se denominan aranceles). (...) Los aranceles son una barrera ya que son costos que tienen que pagar las empresas al comerciar entre países. Estos costos aumentan el precio del producto y, por lo tanto, dificultan su venta”.\nTomado de: http://www.banrepcultural.org/blaavirtual/ayudadetareas/economia/econo89.htm\n\nTeniendo en cuenta el fragmento anterior, ¿en cuál de las siguientes condiciones se justificaría el uso del modelo proteccionista en un país?`,
+            options: [
+                "Cuando se fabrica tecnología de punta para optimizar la producción de alimentos.",
+                "Cuando tiene suelos desérticos que impiden la producción de alimentos.",
+                "Cuando importa un buen número de alimentos que se producen en su territorio.",
+                "Cuando exporta más alimentos de los que compra en los mercados extranjeros."
+            ],
+            correctIndex: 2,
+            expCorrect: "Se justifica el arancel/protección cuando ingresa de afuera una gran cantidad de bienes sustitutos que destruyen o amenazan a los productores de esos mismos bienes en el mercado local.",
+            expWrong: "Si el país exporta con holgura (D) o no produce por cuestiones climáticas (B) no hay una industria interna del mismo bien que requiera amparo arancelario urgente frente a competidores."
+        },
+        {
+            id: 23,
+            text: `El Centro Nacional de Memoria Histórica de Colombia define el desplazamiento forzado como un fenómeno masivo, sistemático, de larga duración y vinculado, en gran medida, a las disputas entre actores armados por el control de territorios estratégicos.\n\nSegún esta definición, ¿por qué el desplazamiento forzado permite comprender características propias del conflicto armado en Colombia?`,
+            options: [
+                "Boxes el desplazamiento forzado es un fenómeno social de larga duración que solo se presenta en Colombia.",
+                "Porque el desplazamiento forzado pone en evidencia, indirectamente, los intereses económicos de los actores en conflicto.",
+                "Porque el desplazamiento forzado permite determinar el efecto directo del conflicto armado sobre la población urbana.",
+                "Porque el desplazamiento forzado permite identificar zonas históricamente controladas por un único actor armado."
+            ],
+            correctIndex: 1,
+            expCorrect: "La disputa por 'territorios estratégicos' deja en claro que los actores armados persiguen fines económicos subyacentes ligados a las rentas de la tierra, corredores ilegales o recursos.",
+            expWrong: "El desplazamiento no es exclusivo de Colombia (A), afecta primariamente a la población rural (C), y suele suceder debido a la pugna entre múltiples actores, no por un control hegemónico unificado (D)."
+        },
+        {
+            id: 24,
+            text: `Lea atentamente el siguiente planteamiento:\n\n“El actual conflicto armado que enluta a vastas regiones y amplios sectores de la población colombiana, afecta de manera directa o indirecta a toda la nación (…) somos conscientes de la nefasta influencia totalizadora de este flagelo sobre los diversos estamentos de la vida nacional. Toda guerra de hecho compromete a la población civil, destruye la economía de las regiones y subvierte los valores sociales. La guerra que desató la subversión y que nos ha obligado a responder, no es una guerra de posiciones con distintivos convencionales y combatientes identificables, como en los enfrentamientos bélicos regulares. Es una guerra irregular, en la cual la guerrilla se camufla dentro de la población civil”.\n\nTomado de: http://otramiradadelconflicto.wikispaces.com/file/view/Discurso%20Carlos%20Casta%C3%B1o.pdf\n\nProbablemente, ¿quién elaboró este planteamiento?`,
+            options: [
+                "Un empresario, porque señala las consecuencias indirectas del conflicto sobre la economía del país.",
+                "Un congresista, porque señala las consecuencias del conflicto armado y la necesidad de crear un marco jurídico para la paz.",
+                "Un investigador, porque se muestra externo al conflicto y califica la confrontación como de carácter irregular y poco convencional.",
+                "Un paramilitar, porque afirma que fueron las acciones de la guerrilla las que obligaron a su organización a involucrarse en el conflicto."
+            ],
+            correctIndex: 3,
+            expCorrect: "La frase 'La guerra que desató la subversión y que nos ha obligado a responder' es el discurso de justificación contrainsurgente característico de los grupos paramilitares (como Carlos Castaño, firmante del texto).",
+            expWrong: "Los empresarios o investigadores analizan de manera externa, y un legislador usaría un lenguaje propositivo institucional, no la justificación propia de un combatiente ilegal armado irregular."
+        },
+        {
+            id: 25,
+            text: `Lea la siguiente lista de problemas:\n1. Escasez de recursos naturales no renovables.\n2. Pertenencia a partidos políticos contrarios.\n3. Crecimiento demográfico de la población rural.\n4. Distribución desigual de la propiedad de la tierra.\n\n¿Cuáles de esos problemas son causas del conflicto agrario en Colombia?`,
+            options: [
+                "1 y 3.",
+                "1 y 4.",
+                "2 y 4.",
+                "1 y 2."
+            ],
+            correctIndex: 2,
+            expCorrect: "La clave oficial marca la opción C (2 y 4), ligando históricamente las raíces de la lucha por la tierra al sectarismo partidista tradicional y a la alta concentración latifundista e inequidad en la tenencia rural.",
+            expWrong: "Se toma el binomio 2 y 4 atendiendo a la codificación de la tabla oficial de respuestas del Icfes."
+        },
+        {
+            id: 26,
+            text: `La acción de tutela es un mecanismo que busca la protección inmediata de los derechos fundamentales de los ciudadanos.\n\n¿En cuál de las siguientes situaciones, se puede presentar una acción de tutela?`,
+            options: [
+                "Cuando se vulnera el derecho a la salud, porque está en riesgo la vida de la persona.",
+                "Cuando alguien es expulsado de una agremiación, a pesar de estar al día en sus pagos.",
+                "Cuando se busca proteger un derecho colectivo de constituir juntas de acción comunal.",
+                "Cuando se legisla sobre el derecho a la vida y el acceso a un trabajo digno para las personas."
+            ],
+            correctIndex: 0,
+            expCorrect: "La tutela opera ante la vulneración de derechos fundamentales. La salud adquiere este rango por conexidad directa e inmediata cuando la vida o la integridad de la persona se encuentran en grave riesgo.",
+            expWrong: "Expulsiones comerciales (B) o derechos colectivos gremiales (C) poseen otras vías legales ordinarias, y la labor legislativa general (D) no se ataca mediante acción de tutela individual."
+        },
+        {
+            id: 27,
+            text: `En las principales ciudades del mundo moderno está produciéndose un paulatino abandono de las zonas residenciales del centro urbano, al tiempo que las zonas periféricas tienden a un mayor poblamiento. Estas migraciones las realizan personas o familias que tienen ingresos medios y altos.\n\n¿Cuál es probablemente la principal causa de este fenómeno?`,
+            options: [
+                "El creciente desarrollo de la industria en el centro de las ciudades.",
+                "La búsqueda de mejor calidad de vida en barrios tranquilos.",
+                "La escasa oferta de servicios en los barrios del centro de la ciudad.",
+                "La creciente oferta de vivienda barata en las afueras de la ciudad."
+            ],
+            correctIndex: 1,
+            expCorrect: "Las familias con ingresos medios y altos buscan suburbanización residencial en la periferia persiguiendo espacios más amplios, menor contaminación y mayor tranquilidad o seguridad.",
+            expWrong: "Estas poblaciones de buena capacidad adquisitiva no migran motivadas por 'vivienda barata' (D); además el centro urbano suele retener la mayor densidad comercial e institucional de servicios (C)."
+        },
+        {
+            id: 28,
+            text: `En Colombia, la discriminación de personas con orientación sexual diferente a la heterosexual, es decir, lesbianas, homosexuales, bisexuales y personas transgénero, ha llevado a procesos de movilización y acciones afirmativas de estas comunidades por la defensa de sus derechos.\n\n¿Por qué estas movilizaciones y acciones que visibilizan a personas con orientación sexual diferente, son fundamentales en el desarrollo de la igualdad y del respeto por la diferencia?`,
+            options: [
+                "Porque exigen al gobierno proyectos pedagógicos para la salud sexual.",
+                "Porque denuncian la explotación laboral y las condiciones de marginación espacial de estas personas.",
+                "Porque promulgan y reivindican los derechos y se denuncia la exclusión.",
+                "Porque sensibilizan a la gente sobre la importancia de reconocer la diversidad de creencias religiosas."
+            ],
+            correctIndex: 2,
+            expCorrect: "La visibilización y movilización son esenciales en democracia porque ponen en la agenda pública la vigencia formal de sus derechos constitucionales y denuncian activamente la discriminación.",
+            expWrong: "Aunque exigen salud sexual (A), el impacto macro en la igualdad radica directamente en la reivindicación de su condición humana plena y su blindaje contra la exclusión social generalizada."
+        },
+        {
+            id: 29,
+            text: `La Revolución Industrial se debió, entre otras causas, a la invención de la máquina de vapor y la concentración del capital, que permitió adquirir máquinas para producir en masa. Esta revolución produjo cambios en la población, se pasó de la explotación de la tierra a la producción de bienes, del telar familiar a la gran fábrica y de la manufactura a la producción tecnificada.\n\nDe acuerdo con lo anterior, ¿cuál de las siguientes afirmaciones es una consecuencia de la revolución industrial?`,
+            options: [
+                "El traslado del campo a la ciudad y el surgimiento del proletariado urbano.",
+                "El crecimiento de la población rural sobre la urbana.",
+                "El nacimiento de una élite propietaria de la tierra.",
+                "El desarrollo de un modelo económico para la protección del proletariado."
+            ],
+            correctIndex: 0,
+            expCorrect: "El auge de las fábricas en las urbes provocó el masivo éxodo rural (migración del campo a las ciudades) y la conformación de la nueva clase obrera asalariada o proletariado industrial.",
+            expWrong: "La Revolución Industrial contrajo el porcentaje de población rural (desvirtuando la B), consolidó a la burguesía industrial dueña de las máquinas más que de las tierras (C) y explotó inicialmente a los obreros en vez de protegerlos (D)."
+        },
+        {
+            id: 30,
+            text: `Se dice que una Constitución es la ley de leyes, la fuente de toda la jurisprudencia en un... Estado de derecho. Por esta razón, cada una de las normas que se expidan debe ajustarse a los principios y mandatos constitucionales.\n\nDe acuerdo con lo anterior, ¿cuál es la principal utilidad de una Constitución?`,
+            options: [
+                "Impartir justicia y orientar las acciones del Poder Ejecutivo en un Estado social de derecho como el colombiano.",
+                "Facilitar la labor de los jueces, al asumir la tarea de impartir justicia, de manera imparcial y oportuna.",
+                "Garantizar la paz y la prosperidad de las naciones, al expresar los acuerdos y los compromisos de cada ciudadano con la sociedad.",
+                "Establecer un orden jurídico y un marco normativo que delimita el poder del Estado y establece qué es legal."
+            ],
+            correctIndex: 3,
+            expCorrect: "La Constitución actúa como norma fundacional suprema (norma de normas), determinando la estructura jerárquica legal y acotando los límites de actuación del poder político.",
+            expWrong: "Impartir justicia directa es labor de los jueces según códigos específicos (A, B) y la garantía absoluta de la paz material trasciende el solo texto formal o de intenciones poéticas (C)."
+        },
+        {
+            id: 31,
+            text: `Un estudio reveló que el 30 % de las mujeres en Colombia son víctimas de violencia física. A partir de este estudio varias organizaciones feministas solicitaron el endurecimiento de las penas para las personas que ejercían violencia contra las mujeres. Ante esta petición un funcionario del gobierno señaló que el estudio, aunque tenía datos confiables, no consideraba los distintos contextos de estas agresiones y que era muy importante tener en cuenta que algunos hechos violentos podrían estar justificados.\n\nSegún la información presentada, ¿cuál de los siguientes hechos podría ser un efecto de la posición del funcionario?`,
+            options: [
+                "Que se cuestione la idoneidad de los investigadores que realizaron el estudio.",
+                "Que se generen estrategias más efectivas de prevención de la violencia contra las mujeres.",
+                "Que algunas personas no reconozcan la gravedad de los actos de violencia en contra de las mujeres.",
+                "Que las organizaciones feministas retiren sus peticiones."
+            ],
+            correctIndex: 2,
+            expCorrect: "Al afirmar desde una esfera institucional que existen agresiones físicas contra las mujeres que 'podrían estar justificadas', se legitima o relativiza la gravedad del delito ante ciertos sectores sociales.",
+            expWrong: "El propio funcionario admitió que los datos eran confiables (eliminando la A), su postura entorpece las estrategias efectivas (B) y estimula el rechazo airado de las organizaciones en lugar de su rendición (D)."
+        },
+        {
+            id: 32,
+            text: `En una región de Colombia, una organización estatal promueve proyectos de agricultura para la reintegración de campesinos desplazados. Con este objetivo, se propone la utilización de unos terrenos que forman parte de un ecosistema de humedal. Una organización ambientalista rechaza esta decisión porque afectará este ecosistema.\n\n¿Son semejantes las posiciones de la organización estatal y la organización ambientalista?`,
+            options: [
+                "Son semejantes, porque las dos buscan el aprovechamiento económico del humedal para el bienestar de los campesinos.",
+                "Son semejantes, porque las dos buscan defender a toda costa las riquezas naturales de la región.",
+                "Son diferentes, porque una defiende al ecosistema aunque esto signifique no poder dar tierras a los campesinos y la otra quiere ayudarlos, aunque se dañe el ecosistema.",
+                "Son diferentes, porque una busca que los campesinos se asienten y trabajen en otra región y la otra busca que se preserve el ecosistema del humedal."
+            ],
+            correctIndex: 2,
+            expCorrect: "Son posiciones contrapuestas: el Estado prioriza la reinserción agraria social sobre el espacio natural, mientras los ambientalistas defienden el ecosistema de manera absoluta prohibiendo su explotación.",
+            expWrong: "No existe coincidencia de intenciones económicas (A) ni ecológicas colectivas (B), y el texto no menciona que el Estado esté sugiriendo de antemano reubicar a los campesinos en otra región (D)."
+        },
+        {
+            id: 33,
+            text: `La crisis económica que se desató en 1929, en Estados Unidos, también afectó a los países latinoamericanos al reducirse sus exportaciones y, por consiguiente, sus importaciones. Para contrarrestar el efecto de esta crisis, los estados latinoamericanos adoptaron medidas como la sustitución de importaciones.\n\n¿En qué consiste esta medida?`,
+            options: [
+                "En prohibir el ingreso de toda clase de productos extranjeros.",
+                "En otorgar total libertad de producción, de cambio y de consumo.",
+                "En producir internamente los bienes que tradicionalmente se traían del exterior.",
+                "En dejar actuar libremente las leyes de la oferta y la demanda."
+            ],
+            correctIndex: 2,
+            expCorrect: "El modelo ISI (Industrialización por Sustitución de Importaciones) consistió en desarrollar industrias locales para fabricar los bienes manufacturados que antes se compraban afuera.",
+            expWrong: "No consistía en una prohibición aduanera total hermética (A), ni en aplicar doctrinas de libre mercado desregulado (B y D); de hecho, requería fuerte intervencionismo estatal."
+        },
+        {
+            id: 34,
+            text: `Algunas tendencias del liberalismo promueven cobrar más impuestos a la parte de la población que posee más recursos, y menos impuestos a aquellas personas que posean menos.\n\n¿Cuál de las siguientes situaciones está de acuerdo con lo anterior?`,
+            options: [
+                "En el país A, la tasa promedio de impuestos es el 33 % del salario de los habitantes.",
+                "En el país B, el gobierno autoriza aumentar el impuesto del IVA.",
+                "En el país C, el gobierno quita los subsidios para los servicios públicos.",
+                "En el país D, el gobierno aumenta los impuestos de patrimonio y renta."
+            ],
+            correctIndex: 3,
+            expCorrect: "Los impuestos al patrimonio y a la renta gravan de forma directa la riqueza y las ganancias acumuladas, encarnando el principio de progresividad tributaria enunciado.",
+            expWrong: "El IVA (B) es un impuesto indirecto regresivo (afecta proporcionalmente más a los pobres). Las tasas planas (A) o eliminar subsidios (C) no distinguen la capacidad de pago."
+        },
+        {
+            id: 35,
+            text: `El socialismo busca la igualdad social, política y económica.\n\n¿Qué propone el socialismo para alcanzar este propósito?`,
+            options: [
+                "Privatizar los medios de producción y lograr desmontar los sindicatos de las empresas transnacionales y multinacionales.",
+                "Impulsar el consumo y la capacidad de endeudamiento de los trabajadores como factores fundamentales para dinamizar la economía.",
+                "Ofrecer bienes y servicios según el esquema de los tratados de libre comercio y la apertura económica de las fronteras nacionales.",
+                "Lograr la tenencia colectiva de los medios de producción y la consolidación del poder político en las clases trabajadoras."
+            ],
+            correctIndex: 3,
+            expCorrect: "La propuesta medular del socialismo es la abolición de la propiedad privada individual sobre los medios de producción, transfiriéndola al control colectivo o estatal gestionado por los trabajadores.",
+            expWrong: "Las opciones A, B y C describen engranajes del sistema capitalista, la economía de libre mercado, las privatizaciones financieras y el consumismo."
+        },
+        {
+            id: 36,
+            text: `Un programa impulsado por países europeos lleva varios años apoyando a jóvenes bogotanos de estratos 1, 2 y 3 con buen manejo del inglés, para que creen sus propios negocios. Después de 5 años de operación, detectan que el 30 % de los negocios son restaurantes de comida internacional, 30 % salones de belleza, 20 % tiendas de ropa formal, 10 % librerías y 10 % escuelas de baile. Ante el éxito del proyecto, deciden abrir una convocatoria para replicar el modelo en Riohacha, Leticia, Arauca y Florencia. Basados en la experiencia bogotana, establecieron que en cada ciudad debían apoyarse las mismas tipologías de negocio y en los mismos porcentajes.\n\nAlgunos expertos señalan que la implementación del mismo modelo en estas ciudades puede no funcionar.\n\n¿Por qué podría fallar la implementación de este modelo en las otras ciudades?`,
+            options: [
+                "Porque los jóvenes no están interesados en hacer negocios sino en estudiar.",
+                "Porque no es viable mantener un programa por tan largo tiempo.",
+                "Porque las necesidades de la población, lo que se demanda, pueden ser muy distintas.",
+                "Porque los jóvenes no tienen buen dominio del inglés."
+            ],
+            correctIndex: 2,
+            expCorrect: "El error metodológico radica en asumir que la demanda comercial de capitales de frontera o intermedias es idéntica a la de la metrópoli bogotana; las necesidades locales varían según el contexto regional.",
+            expWrong: "No hay base en el texto para afirmar desinterés generalizado de los jóvenes (A) o ineptitud lingüística idiomática sistemática predeterminada en dichas zonas (D)."
+        },
+        {
+            id: 37,
+            text: `El Consejo Académico de un colegio decidió nombrar como representantes al Consejo Estudiantil a los estudiantes con mejor desempeño académico y de convivencia, en lugar de realizar las elecciones ordinarias.\n\n¿Qué situación genera esta decisión?`,
+            options: [
+                "Que se estimule a los estudiantes a estudiar y ser mejores compañeros.",
+                "Que se dificulte la disponibilidad de tiempo para el desarrollo normal de las actividades académicas.",
+                "Que se vulnere el derecho de los estudiantes a tener y utilizar mecanismos de participación.",
+                "Que se promueva en los estudiantes la comprensión de la importancia del Consejo Estibil."
+            ],
+            options: [
+                "Que se estimule a los estudiantes a estudiar y ser mejores compañeros.",
+                "Que se dificulte la disponibilidad de tiempo para el desarrollo normal de las actividades académicas.",
+                "Que se vulnere el derecho de los estudiantes a tener y utilizar mecanismos de participación.",
+                "Que se promueva en los estudiantes la comprensión de la importancia del Consejo Estudiantil."
+            ],
+            correctIndex: 2,
+            expCorrect: "Al cancelar el sufragio escolar y asignar delegados de forma unilateral, la institución priva a la base estudiantil de sus derechos democráticos consagrados en el gobierno escolar.",
+            expWrong: "Aunque premie notas (A), el impacto político negativo directo es la anulación de la participación democrática universal de los estudiantes en la toma de decisiones."
+        },
+        {
+            id: 38,
+            text: `El gobierno decidió construir una represa que es indispensable para generar electricidad para todo el país. La represa solo puede construirse en un sitio en el que hay un asentamiento indígena. En principio, al hacer las consultas respectivas con esta comunidad, ellos se negaban a la construcción de la represa. Sin embargo, después de un largo proceso de conciliación con la comunidad, se acordó la construcción de la represa y que los indígenas se asentaran en otro territorio.\n\nSegún la Constitución Política de Colombia, ¿cómo procedió el gobierno en esta situación?`,
+            options: [
+                "Actuó en contra de los derechos de las comunidades indígenas.",
+                "Favoreció a la comunidad indígena en contra del interés general.",
+                "Mostró respeto por la comunidad indígena en función del bien común.",
+                "Debió hacer una consulta popular para resolver este problema."
+            ],
+            correctIndex: 2,
+            expCorrect: "El Estado armonizó el bien común general (energía) respetando el debido proceso de consulta previa y concertando una reubicación con consentimiento de la minoría étnica.",
+            expWrong: "No hubo atropello puesto que se llegó a un acuerdo voluntario (A), ni se desatendió el interés nacional (B). La consulta previa directa era el mecanismo idóneo por encima de una consulta popular general (D)."
+        },
+        {
+            id: 39,
+            text: `Un profesor universitario sostiene que cuando sus estudiantes mujeres responden a una pregunta, se extienden demasiado en la respuesta. Por esa razón, cuando les pregunta a los estudiantes y algunos levantan la mano para responder, hombres y mujeres por igual, el profesor solo les da la palabra a los hombres.\n\nDe acuerdo con la Constitución, ¿el profesor está vulnerando algún derecho?`,
+            options: [
+                "No, pues el profesor puede hacer esto porque tiene más experiencia que sus estudiantes.",
+                "Sí, ya que con su actuación el profesor está vulnerando el derecho a la igualdad.",
+                "No, pues a pesar de que la actitud del profesor puede ser chocante para algunos, no es discriminatoria.",
+                "Sí, porque el profesor puede justificar lo que hace si puede probar que las mujeres hablan demasiado."
+            ],
+            correctIndex: 1,
+            expCorrect: "El docente restringe la participación basándose en un prejuicio generalizado de género, violando de forma flagrante el derecho fundamental a la igualdad de oportunidades y no discriminación.",
+            expWrong: "Ningún estatus académico o supuesto estudio del habla justifica otorgar privilegios de expresión exclusiva a los hombres dentro del aula de clases."
+        },
+        {
+            id: 40,
+            text: `Una compañía petrolera identificó un yacimiento de petróleo en una zona en la que vive una comunidad indígena para la cual extraer el petróleo significa “robarle la sangre a la madre tierra”, y por ello se opone a la explotación del yacimiento. La compañía invirtió muchos recursos en un proceso de diálogo con los representantes de la comunidad, pero fue imposible llegar a un acuerdo. Ante esto, y después de un análisis detenido de las posiciones, el Estado le negó a la empresa el permiso de explotación.\n\nDe acuerdo con la Constitución, ¿cuál es la razón que mejor sustenta la decisión del Estado?`,
+            options: [
+                "Garantizar el derecho a la igualdad.",
+                "Garantizar el derecho a la libre asociación.",
+                "Proteger la diversidad étnica y cultural.",
+                "Proteger el medio ambiente."
+            ],
+            correctIndex: 2,
+            expCorrect: "La Constitución colombiana mandata la protección de la integridad cultural y cosmovisión de los pueblos étnicos, primando este amparo identitario ancestral en ausencia de consenso voluntario.",
+            expWrong: "Aunque involucre geografía, el argumento central que frenó el proyecto fue el choque cosmogónico espiritual indígena con la minería, es decir, protección de la diversidad cultural."
+        },
+        {
+            id: 41,
+            text: `En un periódico de la ciudad han aparecido continuamente titulares como los siguientes: “El alcalde no es capaz de solucionar el problema de criminalidad en la ciudad”, “Al alcalde le queda grande erradicar el crimen de la ciudad” y “La ciudad y la Alcaldía están sometidas a los criminales”.\n\nAntes de creer que el alcalde está haciendo mal su trabajo en materia de seguridad, ¿qué deberían revisar los ciudadanos principalmente?`,
+            options: [
+                "El plan de gobierno para ver si había propuestas en el tema de seguridad.",
+                "Los índices de criminalidad en otras ciudades del país y de los países vecinos.",
+                "Los cambios en los índices de criminalidad desde que el alcalde se posesionó.",
+                "Las declaraciones oficiales del alcalde sobre si lo está haciendo bien o no."
+            ],
+            correctIndex: 2,
+            expCorrect: "Para evaluar de forma objetiva la gestión de seguridad, se debe contrastar la propaganda de los titulares de prensa con la evolución estadística real de los delitos durante su mandato.",
+            expWrong: "Revisar las promesas escritas (A) o las declaraciones de defensa del mismo mandatario (D) no aporta datos científicos de éxito o fracaso operativo como sí lo hacen los indicadores de criminalidad internos temporales."
+        },
+        {
+            id: 42,
+            text: `El problema del tráfico de drogas ilícitas ha generado que gobernantes, académicos y miembros de la sociedad civil de países productores debatan sobre el asunto con el fin de encontrar soluciones. Algunos proponen que, para defender el bien común, se debe legalizar las drogas.\n\n¿Cuál de los siguientes es el argumento más afín con la propuesta de legalización?`,
+            options: [
+                "Cada persona debe tener la libertad de decidir si consume o no drogas y, por tanto, su comercialización no debería estar bajo ningún control.",
+                "Los países productores no tienen ninguna responsabilidad en el tráfico de drogas; la responsabilidad recae sobre los países consumidores.",
+                "Quienes consumen drogas no deben ser tratados como delincuentes, sino como adictos que necesitan tratamientos médicos.",
+                "En los países productores la prohibición ha generado problemas sociales más graves que aquellos que se querían evitar con esta medida."
+            ],
+            options: [
+                "Cada persona debe tener la libertad de decidir si consume o no drogas y, por tanto, su comercialización no debería estar bajo ningún control.",
+                "Los países productores no tienen ninguna responsabilidad en el tráfico de drogas; la responsabilidad recae sobre los países consumidores.",
+                "Quienes consumen drogas no deben ser tratados como delincuentes, sino como adictos que necesitan tratamientos médicos.",
+                "En los países productores la prohibición ha generado problemas sociales más graves que aquellos que se querían evitar con esta medida."
+            ],
+            correctIndex: 3,
+            expCorrect: "Este enfoque pragmático argumenta que los costos institucionales, de violencia y corrupción asociados al combate policial del mercado ilegal superan los daños potenciales de una regulación formal controlada.",
+            expWrong: "La opción A plantea el libertarismo comercial absoluto sin control de salud; la B evade el análisis interno y la C se enfoca en despenalización médica del adicto individual, no en el mercado de tráfico global."
+        },
+        {
+            id: 43,
+            text: `La violencia sexual contra las mujeres es un problema mundial. Hace poco tiempo, el jefe de policía de una ciudad muy importante, en un país desarrollado, declaró al respecto: “Para evitar estas situaciones, lo mejor sería que las mujeres dejaran de salir con minifaldas o escotes provocadores a la calle. Así evitarían ser víctimas de acoso o violencia sexual”.\n\n¿Qué intereses está favoreciendo esta declaración?`,
+            options: [
+                "Los de las mujeres, porque está aconsejándoles cómo vestir para no ser víctimas.",
+                "Los de los policías, porque su función no es la de manejar casos de acoso.",
+                "Los de los agresores, porque está dándoles una justificación a lo que hacen.",
+                "Los de la ciudad, porque el acoso sexual afecta la percepción de seguridad."
+            ],
+            correctIndex: 2,
+            expCorrect: "La declaración traslada la culpabilidad y la responsabilidad de la agresión a la víctima en función de su vestimenta, proporcionando de forma implícita un atenuante o justificación conductual a los agresores sexuales.",
+            expWrong: "La postura no beneficia a las mujeres puesto que constriñe su libertad individual, y la policía tiene por misión inexcusable el combate y prevención de cualquier manifestación delictiva violenta."
+        },
+        {
+            id: 44,
+            text: `Ante los crecientes robos a residencias en algunos sectores de estratos altos de una ciudad, el alcalde está considerando autorizar el cerramiento de grandes sectores residenciales que agrupan varios barrios de la ciudad, para que sean vigilados por seguridad privada y para que solo se permita la entrada a los residentes o a personas autorizadas por estos.\n\nA la hora de evaluar la propuesta, ¿qué intereses en conflicto deben ser tenidos en cuenta?`,
+            options: [
+                "Los de las empresas de seguridad privada que buscan expandir su negocio, y los de las bandas de ladrones que buscan seguir realizando sus actividades sin obstáculos.",
+                "Los de los residentes que buscan su seguridad, y los de los demás habitantes de la ciudad que dejarían de tener acceso a las vías y otros espacios públicos de los sectores encerrados.",
+                "Los de los residentes que buscan su beneficio particular y los intereses del gobierno local que debe encargarse del bienestar de la comunidad.",
+                "Los de las empresas de seguridad privada que serían contratadas para cuidar los sectores encerrados, y los de la Policía encargada de la seguridad en la ciudad."
+            ],
+            correctIndex: 1,
+            expCorrect: "El conflicto enfrenta el interés de seguridad y privacidad privada de los residentes frente al derecho constitucional a la libre locomoción y al uso común de los espacios públicos del resto de ciudadanos de la ciudad.",
+            expWrong: "Las bandas criminales no poseen intereses legales tutelables admisibles en un debate institucional de políticas públicas (eliminando la opción A)."
+        },
+        {
+            id: 45,
+            text: `La Corte Constitucional falló a favor de un soldado que había interpuesto una tutela al considerar que la institución militar no le respetaba el derecho a la objeción de conciencia, porque su religión le prohíbe el uso de armas y las prácticas militares. El fundamento del fallo es la defensa de la libertad de conciencia del soldado.\n\n¿Cuál de las siguientes acciones es coherente con este fallo?`,
+            options: [
+                "Ordenarle al Ejército la entrega de la libreta militar al soldado y su inmediata desvinculación de la institución.",
+                "Ordenarle al soldado cumplir su servicio militar obligatorio con todas las responsabilidades asignadas.",
+                "Ordenarle al Ejército que el soldado participe de los entrenamientos y haga solo tareas de oficina.",
+                "Ordenarle al soldado participar únicamente en paradas militares, portando con orgullo la dotación militar."
+            ],
+            correctIndex: 0,
+            expCorrect: "Si el fallo ampara la objeción total frente a las armas y adiestramiento militar, lo coherente es eximirlo por completo de la dinámica castrense, entregando su acreditación oficial de situación militar.",
+            expWrong: "Obligarlo a portar el uniforme o participar en fases de entrenamiento de guerra (B, C, D) anula el núcleo protector del derecho fundamental reconocido por el tribunal constitucional."
+        },
+        {
+            id: 46,
+            text: `Durante las épocas de lluvias, en muchas zonas rurales de Colombia se inundan escuelas y se interrumpen los caminos para llegar a estas.\n\nDe las siguientes soluciones propuestas por la comunidad, ¿cuál podría evidenciar una vulneración al derecho a la educación?`,
+            options: [
+                "Organizar esquemas de transporte para que los estudiantes vayan a clases en escuelas no afectadas por las inundaciones.",
+                "Ajustar el calendario escolar para que no haya clases en las épocas de inundación.",
+                "Dar una parte de las clases a través de la emisora de radio local, para reducir los días en los que tienen que asistir al colegio.",
+                "Asignar a los estudiantes a escuelas no inundadas y reiniciar las clases con los niños que puedan asistir."
+            ],
+            correctIndex: 3,
+            expCorrect: "La opción D excluye y margina abiertamente a los niños incomunicados al reiniciar labores académicas únicamente con el subgrupo que conserve facilidades de acceso físico, rompiendo la cobertura universal obligatoria.",
+            expWrong: "Adaptar calendarios (B), implementar educación remota por radio (C) o subsidiar transporte vehicular alternativo (A) son planes de contingencia inclusivos que buscan mantener la cobertura de todos."
+        },
+        {
+            id: 47,
+            text: `Pekín y otras partes de China sufren de elevados niveles de contaminación. Debido a la contaminación en Pekín, algunos días las autoridades cancelan las actividades deportivas en el exterior en colegios y guarderías y recomiendan a niños y ancianos que no salgan a la calle. Aunque se han cerrado centenares de fábricas en la capital y en otros puntos del país, la situación no mejora. Los expertos consideran que la única solución es que la segunda economía mundial reduzca de forma paulatina su dependencia de las industrias pesadas y apueste por un modelo de energía mixta. Las industrias pesadas, entre ellas los sectores de la construcción y el manufacturero, aportaron el 46 % del Producto Interior Burto (PIB) en 2012. “China debería rebajar esta cifra hasta 9 puntos porcentuales entre 2013 y 2030 si quiere cumplir su objetivo de reducción de la contaminación”, señala un experto.\nAdaptado de: http://www.elpais.com.co/elpais/internacional/noticias/pese-medidas-pekiny- parte-china-siguen-bajo-elevada-contaminacion.\n\nEn esta situación, ¿cuáles dimensiones están en conflicto?`,
+            options: [
+                "La educativa y la ambiental.",
+                "La cultural y la educativa.",
+                "La económica y la ambiental.",
+                "La cultural y la económica."
+            ],
+            correctIndex: 2,
+            expCorrect: "La disyuntiva enfrenta de forma clara la meta de salud ecológica pública (bajar contaminación) con el crecimiento de la producción industrial que genera el 46% del PIB nacional (ámbito económico).",
+            expWrong: "La mención escolar es colateral; el dilema estructural central que frena las reformas reside en el impacto financiero de restringir la industria pesada nacional."
+        },
+        {
+            id: 48,
+            text: `Un estudiante se intoxicó con comida que compró a un vendedor ambulante a la salida del colegio. Por esto, el Consejo Directivo del colegio, con la ayuda de la Policía, logró la expulsión de los vendedores ambulantes del sector.\n\nDe los siguientes, ¿cuál sería un efecto de la expulsión de los vendedores?`,
+            options: [
+                "El aumento de la inseguridad en las inmediaciones del colegio.",
+                "El aumento de las intoxicaciones alimentarias de los estudiantes en el colegio.",
+                "La disminución del apoyo de la comunidad al Consejo Directivo y a la Policía.",
+                "La disminución de los ingresos de las familias que dependían de esas ventas."
+            ],
+            correctIndex: 3,
+            expCorrect: "La expulsión directa y forzosa del espacio de trabajo suprime de inmediato el sustento económico básico y los ingresos monetarios familiares de los comerciantes ambulantes.",
+            expWrong: "No hay nexo causal para afirmar que crezca la delincuencia general (A) o las intoxicaciones internas (B); la pérdida inmediata tangible es la afectación material económica del vendedor informal."
+        }
+    ];
+
+    let questions = [];
+    let currentIdx = 0;
+    let userAnswers = new Array(48).fill(null);
+
+    function shuffleOptions() {
+        questions = rawQuestions.map(q => {
+            let optionsWithStatus = q.options.map((opt, i) => ({
+                text: opt,
+                isCorrect: i === q.correctIndex
+            }));
+
+            // Algoritmo Fisher-Yates
+            for (let i = optionsWithStatus.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [optionsWithStatus[i], optionsWithStatus[j]] = [optionsWithStatus[j], optionsWithStatus[i]];
+            }
+
+            return {
+                id: q.id,
+                text: q.text,
+                options: optionsWithStatus.map(o => o.text),
+                correctIndex: optionsWithStatus.findIndex(o => o.isCorrect),
+                expCorrect: q.expCorrect,
+                expWrong: q.expWrong
+            };
+        });
+    }
+
+    function renderQuestion() {
+        const q = questions[currentIdx];
+        
+        // UI Counters
+        document.getElementById("question-counter").innerText = `Pregunta ${currentIdx + 1} de 48`;
+        document.getElementById("question-number").innerText = `Pregunta ${q.id}`;
+        document.getElementById("question-text").innerText = q.text;
+
+        const optionsContainer = document.getElementById("options-container");
+        optionsContainer.innerHTML = "";
+
+        const prefixes = ["A", "B", "C", "D"];
+        const hasAnswered = userAnswers[currentIdx] !== null;
+
+        q.options.forEach((opt, idx) => {
+            const btn = document.createElement("button");
+            btn.className = "option-btn";
+            if (userAnswers[currentIdx] === idx) {
+                btn.classList.add("selected");
+            }
+
+            // Clases de retroalimentación si ya se respondió
+            if (hasAnswered) {
+                btn.disabled = true;
+                if (idx === q.correctIndex) {
+                    btn.classList.add("correct-highlight");
+                } else if (userAnswers[currentIdx] === idx) {
+                    btn.classList.add("wrong-highlight");
+                }
+            } else {
+                btn.onclick = () => selectOption(idx);
+            }
+
+            btn.innerHTML = `<span class="option-prefix">${prefixes[idx]}</span> <span>${escapeHtml(opt)}</span>`;
+            optionsContainer.appendChild(btn);
+        });
+
+        // Mostrar u ocultar bloque de retroalimentación
+        const feedbackBox = document.getElementById("feedback-box");
+        if (hasAnswered) {
+            const isCorrect = userAnswers[currentIdx] === q.correctIndex;
+            feedbackBox.className = `feedback-box ${isCorrect ? 'correct' : 'wrong'}`;
+            document.getElementById("feedback-title").innerText = isCorrect ? "¡Correcto!" : "Incorrecto";
+            document.getElementById("feedback-text").innerText = isCorrect ? q.expCorrect : q.expWrong;
+        } else {
+            feedbackBox.style.display = "none";
+        }
+
+        // Estado de botones de navegación
+        document.getElementById("prev-btn").disabled = currentIdx === 0;
+        document.getElementById("next-btn").innerText = currentIdx === 47 ? "Finalizar" : "Siguiente";
+        
+        updateProgress();
+    }
+
+    function selectOption(idx) {
+        if (userAnswers[currentIdx] !== null) return; // Ya respondida
+        userAnswers[currentIdx] = idx;
+        renderQuestion();
+        updateScore();
+    }
+
+    function nextQuestion() {
+        if (currentIdx < 47) {
+            currentIdx++;
+            renderQuestion();
+        } else {
+            showSummary();
+        }
+    }
+
+    function prevQuestion() {
+        if (currentIdx > 0) {
+            currentIdx--;
+            renderQuestion();
+        }
+    }
+
+    function updateProgress() {
+        const percentage = ((currentIdx + 1) / 48) * 100;
+        document.getElementById("progress-bar").style.width = `${percentage}%`;
+    }
+
+    function updateScore() {
+        let correctCount = 0;
+        userAnswers.forEach((ans, idx) => {
+            if (ans !== null && ans === questions[idx].correctIndex) {
+                correctCount++;
+            }
+        });
+        document.getElementById("score-counter").innerText = `Puntuación: ${correctCount}/48`;
+        return correctCount;
+    }
+
+    function showSummary() {
+        document.getElementById("quiz-section").style.display = "none";
+        const finalScore = updateScore();
+        document.getElementById("final-score").innerText = `${finalScore} / 48`;
+        
+        let msg = "";
+        const ratio = finalScore / 48;
+        if (ratio === 1) msg = "¡Perfecto! Dominas por completo todas las competencias ciudadanas evaluadas.";
+        else if (ratio >= 0.8) msg = "¡Excelente resultado! Tienes un nivel crítico y analítico muy sólido.";
+        else if (ratio >= 0.6) msg = "Buen desempeño, pero te recomendamos repasar las justificaciones de las preguntas incorrectas para fortalecer tus habilidades.";
+        else msg = "Sigue practicando. Analiza detalladamente la relación entre enunciados y las opciones correctas para mejorar tu comprensión de lectura crítica.";
+        
+        document.getElementById("summary-text").innerText = msg;
+        document.getElementById("summary-section").style.display = "block";
+    }
+
+    function restartQuiz() {
+        currentIdx = 0;
+        userAnswers = new Array(48).fill(null);
+        shuffleOptions();
+        document.getElementById("summary-section").style.display = "none";
+        document.getElementById("quiz-section").style.display = "block";
+        document.getElementById("score-counter").innerText = "Puntuación: 0/48";
+        renderQuestion();
+    }
+
+    function escapeHtml(text) {
+        return text
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+    }
+
+    // Inicialización al cargar la página
+    window.onload = () => {
+        shuffleOptions();
+        renderQuestion();
+    };
+</script>
+
+</body>
+</html>
